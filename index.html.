@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>STRYDE — Beyond the Ordinary</title>
+
+<style>
+
+:root {
+
+  --black: #101010;
+
+  --bone: #f0eee9;
+
+  --grey: #858585;
+
+  --olive: #343d37;
+
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+
+  background: var(--bone);
+
+  color: var(--black);
+
+  font-family: Arial, Helvetica, sans-serif;
+
+}
+
+header {
+
+  height: 76px;
+
+  padding: 0 6%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  background: var(--black);
+
+  color: var(--bone);
+
+}
+
+.logo {
+
+  font-size: 25px;
+
+  font-weight: 900;
+
+  letter-spacing: 4px;
+
+}
+
+nav { display: flex; gap: 28px; }
+
+nav a {
+
+  color: var(--bone);
+
+  text-decoration: none;
+
+  font-size: 11px;
+
+  letter-spacing: 2px;
+
+}
+
+.hero {
+
+  min-height: 590px;
+
+  background: var(--black);
+
+  color: var(--bone);
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  padding: 8%;
+
+  position: relative;
+
+  overflow: hidden;
+
+}
+
+.hero:after {
+
+  content: "S";
+
+  position: absolute;
+
+  right: 7%;
+
+  top: 0;
+
+  font-size: 480px;
+
+  line-height: 1;
+
+  font-weight: 900;
+
+  color: rgba(255,255,255,.035);
+
+  transform: skew(-12deg);
+
+}
+
+.eyebrow {
+
+  font-size: 11px;
+
+  letter-spacing: 5px;
+
+  color: #aaa;
+
+  margin-bottom: 25px;
+
+}
+
+.hero h1 {
+
+  font-size: clamp(58px, 11vw, 125px);
+
+  line-height: .88;
+
+  letter-spacing: -7px;
+
+  font-weight: 900;
+
+  position: relative;
+
+  z-index: 1;
+
+}
+
+.hero h1 span { color: #a9b1a8; }
+
+.hero p {
+
+  margin-top: 28px;
+
+  color: #aaa;
+
+  letter-spacing: 2px;
+
+  font-size: 12px;
+
+}
+
+.hero a {
+
+  margin-top: 35px;
+
+  width: fit-content;
+
+  padding: 16px 27px;
+
+  background: var(--bone);
+
+  color: var(--black);
+
+  text-decoration: none;
+
+  font-size: 11px;
+
+  font-weight: bold;
+
+  letter-spacing: 2px;
+
+  position: relative;
+
+  z-index: 2;
+
+}
+
+.section { padding: 85px 6%; }
+
+.section-head {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: end;
+
+  margin-bottom: 35px;
+
+}
+
+.section-head h2 {
+
+  font-size: clamp(30px, 5vw, 48px);
+
+  letter-spacing: -2px;
+
+}
+
+.section-head p {
+
+  font-size: 10px;
+
+  letter-spacing: 2px;
+
+  color: var(--grey);
+
+}
+
+.products {
+
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 18px;
+
+}
+
+.product-image {
+
+  aspect-ratio: 4 / 5;
+
+  background: #d9d6cf;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  overflow: hidden;
+
+}
+
+.product-image img {
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: transform .5s;
+
+}
+
+.product-card:hover img { transform: scale(1.04); }
+
+.product-info {
+
+  padding: 18px 0 30px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  gap: 10px;
+
+}
+
+.product-info h3 {
+
+  font-size: 13px;
+
+  letter-spacing: 1px;
+
+}
+
+.product-info p {
+
+  margin-top: 7px;
+
+  color: var(--grey);
+
+  font-size: 11px;
+
+}
+
+.product-info strong { font-size: 12px; }
+
+.story {
+
+  background: var(--olive);
+
+  color: var(--bone);
+
+  padding: 100px 8%;
+
+  text-align: center;
+
+}
+
+.story .eyebrow { color: #c0c6bf; }
+
+.story h2 {
+
+  font-size: clamp(38px, 7vw, 75px);
+
+  letter-spacing: -4px;
+
+  line-height: .95;
+
+}
+
+.story p {
+
+  max-width: 480px;
+
+  margin: 25px auto 0;
+
+  color: #c4c9c3;
+
+  line-height: 1.8;
+
+  font-size: 13px;
+
+}
+
+footer {
+
+  background: var(--black);
+
+  color: var(--bone);
+
+  padding: 40px 6%;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  gap: 20px;
+
+}
+
+footer p {
+
+  color: #888;
+
+  font-size: 10px;
+
+  letter-spacing: 1px;
+
+}
+
+@media(max-width:650px) {
+
+  header { height: 65px; padding: 0 5%; }
+
+  .logo { font-size: 20px; }
+
+  nav { gap: 13px; }
+
+  nav a { font-size: 9px; letter-spacing: 1px; }
+
+  .hero { min-height: 540px; padding: 8% 6%; }
+
+  .hero h1 { letter-spacing: -4px; }
+
+  .hero:after { font-size: 300px; right: -5%; top: 90px; }
+
+  .section { padding: 65px 5%; }
+
+  .products { gap: 12px; }
+
+  .product-info { flex-direction: column; }
+
+  footer { flex-direction: column; align-items: flex-start; }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">STRYDE.</div>
+
+  <nav>
+
+    <a href="#collection">SHOP</a>
+
+    <a href="#story">ABOUT</a>
+
+  </nav>
+
+</header>
+
+<main>
+
+<section class="hero">
+
+  <div class="eyebrow">COLLECTION 001 — THE MOVEMENT</div>
+
+  <h1>BEYOND<br>THE <span>ORDINARY.</span></h1>
+
+  <p>MADE TO MOVE. BUILT TO STAND OUT.</p>
+
+  <a href="#collection">EXPLORE COLLECTION</a>
+
+</section>
+
+<section class="section" id="collection">
+
+  <div class="section-head">
+
+    <div>
+
+      <p>THE FIRST DROP</p>
+
+      <h2>COLLECTION 001</h2>
+
+    </div>
+
+    <p>STRYDE / 2026</p>
+
+  </div>
+
+  <div class="products">
+
+    <article class="product-card">
+
+      <div class="product-image">
+
+        <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=900" alt="Black hoodie">
+
+      </div>
+
+      <div class="product-info">
+
+        <div>
+
+          <h3>CORE HOODIE</h3>
+
+          <p>OBSIDIAN / PRODUCT 001</p>
+
+        </div>
+
+        <strong>COMING SOON</strong>
+
+      </div>
+
+    </article>
+
+    <article class="product-card">
+
+      <div class="product-image">
+
+        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=900" alt="Minimal T-shirt">
+
+      </div>
+
+      <div class="product-info">
+
+        <div>
+
+          <h3>ESSENTIAL TEE</h3>
+
+          <p>BONE / PRODUCT 002</p>
+
+        </div>
+
+        <strong>COMING SOON</strong>
+
+      </div>
+
+    </article>
+
+  </div>
+
+</section>
+
+<section class="story" id="story">
+
+  <div class="eyebrow">THE STRYDE STANDARD</div>
+
+  <h2>BEYOND<br>THE ORDINARY.</h2>
+
+  <p>
+
+    STRYDE is built around movement, individuality,
+
+    and the confidence to take your own direction.
+
+    This is more than clothing. It's a mindset.
+
+  </p>
+
+</section>
+
+</main>
+
+<footer>
+
+  <div class="logo">STRYDE.</div>
+
+  <p>© 2026 STRYDE. BEYOND THE ORDINARY.</p>
+
+</footer>
+
+</body>
+
+</html>
